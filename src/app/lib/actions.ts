@@ -1,3 +1,39 @@
+import { cache } from "react";
+
+const API_URL = "https://rickandmortyapi.com/api";
+const MAX_RETRIES = 2;
+const RETRY_BUDGET_MS = 2000;
+
+export class HttpError extends Error {
+    status: number;
+
+    constructor(status: number, message: string) {
+        super(message);
+        this.name = "HttpError";
+        this.status = status;
+    }
+}
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const retryDelay = (res: Response, attempt: number) => {
+    const retryAfter = Number(res.headers.get("retry-after"));
+    if (Number.isFinite(retryAfter) && retryAfter > 0) return retryAfter * 1000;
+    return 300 * 2 ** attempt;
+};
+
+const fetchWithRetry = async (url: string, init?: RequestInit) => {
+    let spent = 0;
+    for (let attempt = 0; ; attempt++) {
+        const res = await fetch(url, init);
+        if (res.status !== 429 || attempt >= MAX_RETRIES) return res;
+        const delay = Math.min(retryDelay(res, attempt), RETRY_BUDGET_MS - spent);
+        if (delay <= 0) return res;
+        spent += delay;
+        await wait(delay);
+    }
+};
+
 interface Character {
     id: number;
     name: string;
@@ -19,16 +55,16 @@ interface Character {
     created: string;
 }
 
-export const fetchCharacter = async (id: string): Promise<Character | null> => {
+export const fetchCharacter = cache(async (id: string): Promise<Character | null> => {
     if (!/^[1-9]\d*$/.test(id)) return null;
 
-    const res = await fetch(`https://rickandmortyapi.com/api/character/${id}`);
+    const res = await fetchWithRetry(`${API_URL}/character/${id}`, { next: { revalidate: 86400 } });
 
     if (res.status === 404) return null;
-    if (!res.ok) throw new Error(`Failed to fetch character ${id}: ${res.status}`);
+    if (!res.ok) throw new HttpError(res.status, `Failed to fetch character ${id}: ${res.status}`);
 
     return res.json();
-}
+})
 
 interface Location {
     info: {
@@ -49,27 +85,17 @@ interface Location {
 };
 
 
-export const fetchLocationsByType = async ({ type, page = 1 }: { page: number, type: string }) => {
-    const location: Promise<Location> = fetch(`https://rickandmortyapi.com/api/location?page=${page}&type=${type}`).
-        then(async res => await res.json()).
-        catch(err => console.log(err))
+const fetchJson = async <T>(url: string): Promise<T> => {
+    const res = await fetchWithRetry(url);
+    if (!res.ok) throw new HttpError(res.status, `Request failed with status ${res.status}`);
+    return res.json();
+};
 
-    return location;
-}
+export const fetchLocationsByType = ({ type, page = 1 }: { page: number, type: string }) =>
+    fetchJson<Location>(`${API_URL}/location?${new URLSearchParams({ page: String(page), type })}`);
 
-export const fetchLocations = async ({ page = 1 }: { page: number }) => {
-    const location: Promise<Location> = fetch(`https://rickandmortyapi.com/api/location/?page=${page}`).
-        then(async res => await res.json()).
-        catch(err => console.log(err))
+export const fetchLocations = ({ page = 1 }: { page: number }) =>
+    fetchJson<Location>(`${API_URL}/location/?page=${page}`);
 
-    return location;
-}
-
-
-export const fetchMultiplesCharacter = async (id: string[]) => {
-    const character: Promise<Character[]> = fetch(`https://rickandmortyapi.com/api/character/${id}`).
-        then(async res => await res.json()).
-        catch(err => console.log(err))
-
-    return character;
-}
+export const fetchMultiplesCharacter = (id: string[]) =>
+    fetchJson<Character[]>(`${API_URL}/character/${id}`);
