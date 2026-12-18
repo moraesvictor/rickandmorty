@@ -1,16 +1,13 @@
 "use client"
 import { InfoTag } from "@/app/components/infoTag/InfoTag";
-import { fetchMultiplesCharacter } from "@/app/lib/actions";
 import { StaticImport } from "next/dist/shared/lib/get-img-props";
-import Image from "next/image";
-import { useQuery } from "@tanstack/react-query";
 
 type Info = {
     icon: string | StaticImport
     description?: string;
 }
 
-export const LocationRow = ({ planetName, infos, residentsUrl }: { planetName: string, infos: Info[], residentsUrl?: string[] }) => {
+export const LocationRow = ({ planetName, infos }: { planetName: string, infos: Info[] }) => {
 
     return (
         <div className="h-[calc(100vh-457px)] flex px-10 py-10 items-center">
@@ -25,11 +22,4 @@ export const LocationRow = ({ planetName, infos, residentsUrl }: { planetName: s
             </div>
         </div>
     );
-}
-
-const Resident = ({ residentUrl }: { residentUrl: string }) => {
-    return (
-        <div>
-            <Image alt="residentUrl" src={residentUrl} className="rounded-[50%]" width={50} height={50} />
-        </div>);
 }

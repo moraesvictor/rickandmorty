@@ -96,6 +96,3 @@ export const fetchLocationsByType = ({ type, page = 1 }: { page: number, type: s
 
 export const fetchLocations = ({ page = 1 }: { page: number }) =>
     fetchJson<Location>(`${API_URL}/location/?page=${page}`);
-
-export const fetchMultiplesCharacter = (id: string[]) =>
-    fetchJson<Character[]>(`${API_URL}/character/${id}`);

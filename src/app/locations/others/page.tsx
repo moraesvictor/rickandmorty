@@ -65,7 +65,6 @@ export default function Others() {
                                     { icon: residentsIcon }
                                 ]}
                             planetName={location.name || ""}
-                            residentsUrl={location.residents}
                         />
 
                         <div className="h-[2px] w-full bg-[#bfde42] col-span-12" />
