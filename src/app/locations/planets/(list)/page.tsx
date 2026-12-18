@@ -10,7 +10,7 @@ import { Pagination } from "@/app/components/Pagination/Pagination";
 import { Loading } from "@/app/components/Loading/Loading";
 import { PlanetCardsSkeleton } from "@/app/components/Loading/Skeletons";
 import { ErrorState } from "@/app/components/ErrorState/ErrorState";
-import { PlanetCard } from "./components/PlanetCard";
+import { PlanetCard } from "../components/PlanetCard";
 
 const parsePage = (value: string | null) => {
     const page = Number(value);
@@ -89,6 +89,7 @@ export default function Planets() {
                     {locations.map((location) => (
                         <li key={location.id}>
                             <PlanetCard
+                                id={location.id}
                                 name={location.name}
                                 dimension={location.dimension}
                                 residents={location.residents.length}

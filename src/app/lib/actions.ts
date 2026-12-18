@@ -111,3 +111,30 @@ export const fetchLocationsByType = async ({ type, page = 1, name = "" }: { page
 
 export const fetchLocations = ({ page = 1 }: { page: number }) =>
     fetchJson<Location>(`${API_URL}/location/?page=${page}`);
+
+export const fetchLocation = cache(async (id: string): Promise<LocationItem | null> => {
+    if (!/^[1-9]\d*$/.test(id)) return null;
+
+    const res = await fetchWithRetry(`${API_URL}/location/${id}`, { next: { revalidate: 86400 } });
+
+    if (res.status === 404) return null;
+    if (!res.ok) throw new HttpError(res.status, `Failed to fetch location ${id}: ${res.status}`);
+
+    return res.json();
+});
+
+export type Resident = Pick<Character, "id" | "name" | "status" | "image">;
+
+export const fetchResidents = cache(async (urls: string[]): Promise<Resident[]> => {
+    const ids = urls.map((url) => url.split("/").pop()).filter((id): id is string => Boolean(id));
+    if (ids.length === 0) return [];
+
+    const res = await fetchWithRetry(`${API_URL}/character/${ids.join(",")}`, { next: { revalidate: 86400 } });
+
+    if (!res.ok) throw new HttpError(res.status, `Failed to fetch residents: ${res.status}`);
+
+    const data: Character | Character[] = await res.json();
+    const characters = Array.isArray(data) ? data : [data];
+
+    return characters.map(({ id, name, status, image }) => ({ id, name, status, image }));
+});
