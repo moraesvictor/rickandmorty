@@ -48,7 +48,7 @@ Browse the characters and planets of Rick and Morty, with search, filters and de
 ## Tech stack and architecture
 
 - **Next.js 16** (App Router) with **React 19** and **TypeScript**.
-- **Server components** for the character and planet detail pages. Requests use `fetch` with `revalidate` (one day) and React `cache`, so metadata and page share a single request. Unknown ids return a real 404.
+- **Server components** for the character and planet detail pages. Requests use `fetch` with `revalidate` (one day) and React `cache`, so metadata and page share a single request. Unknown planet ids return a real 404.
 - **Rate limit handling**: the API answers 429 under load, so requests retry with backoff and honor the `Retry-After` header, within a small time budget.
 - **TanStack Query v5** on the client lists (characters, planets, other locations), with caching and retries only for 429 and 5xx errors.
 - **Tailwind CSS** for styling, `next/image` for responsive images.
