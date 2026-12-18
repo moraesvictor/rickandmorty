@@ -2,9 +2,10 @@ import { Metadata } from "next";
 import { Suspense } from "react";
 import { CardList } from "./components/CardList/CardList";
 import { CardGridSkeleton } from "./components/Loading/Skeletons";
+import { SITE_NAME } from "./lib/site";
 
 export const metadata: Metadata = {
-  title: 'Characters | Rick and Morty',
+  title: { absolute: `Characters | ${SITE_NAME}` },
 };
 
 export default function Home() {
