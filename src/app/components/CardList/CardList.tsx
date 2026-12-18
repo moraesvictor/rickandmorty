@@ -9,7 +9,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Pagination } from "../Pagination/Pagination";
 import { Header } from "../Header/Header";
 import { useDebouncedCallback } from "use-debounce";
-import { CharacterFilters, CharacterPage, fetchCharacters } from "@/app/lib/actions";
+import { type CharacterFilters, type CharacterPage, fetchCharacters } from "@/app/lib/api";
 import { FilterChips, FilterOption } from "../FilterChips/FilterChips";
 import aliveIcon from "@/assets/alive_icon.svg";
 import deadIcon from "@/assets/dead_icon.svg";

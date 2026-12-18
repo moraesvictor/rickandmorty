@@ -1,6 +1,6 @@
 "use client";
 
-import { fetchLocations } from "@/app/lib/actions";
+import { fetchLocations } from "@/app/lib/api";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { LocationRow } from "../planets/components/LocationRow";

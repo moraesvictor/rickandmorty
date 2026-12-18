@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Card } from "@/app/components/Card/Card";
-import type { Resident } from "@/app/lib/actions";
+import type { Resident } from "@/app/lib/api";
 
 const PAGE_SIZE = 20;
 const FIRST_ROW = 4;

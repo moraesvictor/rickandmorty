@@ -2,7 +2,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import React, { ReactNode } from "react";
-import { HttpError } from "@/app/lib/actions";
+import { HttpError } from "@/app/lib/api";
 
 const HOUR = 60 * 60 * 1000;
 const MAX_RETRIES = 3;
