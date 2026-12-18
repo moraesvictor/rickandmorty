@@ -10,7 +10,7 @@ export const MainHeader = () => {
         src={bannerLeft}
         width={bannerLeft.width}
         height={bannerLeft.height}
-        priority
+        preload
         sizes="(min-width: 768px) 370px, 212px"
         className="h-full w-auto max-w-none"
       />
