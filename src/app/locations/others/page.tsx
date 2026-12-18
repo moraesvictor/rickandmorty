@@ -10,6 +10,7 @@ import residentsIcon from '@/assets/residents-icon.svg'
 import { Pagination } from "@/app/components/Pagination/Pagination";
 import { Loading } from "@/app/components/Loading/Loading";
 import { LocationRowsSkeleton } from "@/app/components/Loading/Skeletons";
+import { ErrorState } from "@/app/components/ErrorState/ErrorState";
 
 const PAGE_SIZE = 20;
 
@@ -28,7 +29,7 @@ const fetchOtherLocations = async () => {
 export default function Others() {
     const [page, setPage] = useState(1)
 
-    const { data, isLoading } = useQuery({ queryFn: fetchOtherLocations, queryKey: ['other-locations'] })
+    const { data, isLoading, isError, refetch, isFetching } = useQuery({ queryFn: fetchOtherLocations, queryKey: ['other-locations'] })
 
     const allLocations = data || [];
     const totalPages = Math.max(1, Math.ceil(allLocations.length / PAGE_SIZE));
@@ -40,6 +41,15 @@ export default function Others() {
                 <LocationRowsSkeleton />
                 <Loading />
             </>
+        )
+
+    if (isError)
+        return (
+            <ErrorState
+                message="We couldn't load the locations. Check your connection and try again."
+                onRetry={() => refetch()}
+                isRetrying={isFetching}
+            />
         )
 
     return (
