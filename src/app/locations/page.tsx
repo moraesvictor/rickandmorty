@@ -18,7 +18,7 @@ export default function Locations() {
                     <span className="text-4xl mt-9 font-semibold">Planets</span>
                 </Link>
                 <Link href="locations/others" className="border-[3px] rounded-2xl border-[#42b4ca] h-80 w-72 flex flex-col items-center justify-center">
-                    <Image alt="planets icon" src={others} width={150} height={150} />
+                    <Image alt="others icon" src={others} width={150} height={150} />
                     <span className="text-4xl mt-9 font-semibold">Others</span>
                 </Link>
             </div>
