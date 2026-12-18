@@ -6,7 +6,7 @@ import { Metadata } from "next";
 
 
 export const metadata: Metadata = {
-    title: 'Locations | Ricky and Morty',
+    title: 'Locations | Rick and Morty',
   };
 
 export default function Locations() {
