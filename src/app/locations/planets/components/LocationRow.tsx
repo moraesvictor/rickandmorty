@@ -12,7 +12,7 @@ export const LocationRow = ({ planetName, infos }: { planetName: string, infos: 
     return (
         <div className="h-[calc(100vh-457px)] flex px-10 py-10 items-center">
             <div className="flex justify-center items-center px-10 min-w-[45vw]">
-                <span className="text-[40px]/[40px] font-bold">{planetName}</span>
+                <h2 className="text-[40px]/[40px] font-bold">{planetName}</h2>
             </div>
 
             <div className="h-full w-[2px] bg-slate-600" />
