@@ -10,8 +10,8 @@ const inter = Inter({ subsets: ["latin"] });
 const poppins = Poppins({ subsets: ["latin"], weight: '400' })
 
 export const metadata: Metadata = {
-  title: "Ricky and Morty Explorer",
-  description: "Ricky and Morty Explorer",
+  title: "Rick and Morty Explorer",
+  description: "Rick and Morty Explorer",
 };
 
 export default function RootLayout({
@@ -21,12 +21,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={clsx(inter.className, poppins.className, "overflow-hidden")}>
+      <body className={clsx(inter.className, poppins.className, "min-h-screen")}>
         <Providers>
-          <div className="w-full flex-none md:w-64">
-            <Sidemenu />
-          </div>
-          <div className="h-screen overflow-y-scroll overflow-x-hidden flex-grow">
+          <Sidemenu />
+          <div className="w-full overflow-x-clip">
             <MainHeader />
             {children}
           </div>
