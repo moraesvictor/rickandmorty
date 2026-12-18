@@ -10,13 +10,14 @@ import residentsIcon from '@/assets/residents-icon.svg'
 import { Pagination } from "@/app/components/Pagination/Pagination";
 import { Loading } from "@/app/components/Loading/Loading";
 import { LocationRowsSkeleton } from "@/app/components/Loading/Skeletons";
+import { ErrorState } from "@/app/components/ErrorState/ErrorState";
 import { Metadata } from "next";
 
 
 export default function Planets() {
     const [page, setPage] = useState(1)
 
-    const { data, isLoading } = useQuery({ queryFn: () => fetchLocationsByType({ page, type: 'planet' }), queryKey: ['planet-locations', page] })
+    const { data, isLoading, isError, refetch, isFetching } = useQuery({ queryFn: () => fetchLocationsByType({ page, type: 'planet' }), queryKey: ['planet-locations', page] })
 
     const locations = data?.results || [];
 
@@ -26,6 +27,15 @@ export default function Planets() {
                 <LocationRowsSkeleton />
                 <Loading />
             </>
+        )
+
+    if (isError)
+        return (
+            <ErrorState
+                message="We couldn't load the planets. Check your connection and try again."
+                onRetry={() => refetch()}
+                isRetrying={isFetching}
+            />
         )
 
     return (

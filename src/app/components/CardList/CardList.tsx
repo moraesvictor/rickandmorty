@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Card } from "../Card/Card";
 import { Loading } from "../Loading/Loading";
 import { CardGridSkeleton } from "../Loading/Skeletons";
+import { ErrorState } from "../ErrorState/ErrorState";
 import { Suspense, useState } from "react";
 import { Pagination } from "../Pagination/Pagination";
 import { Header } from "../Header/Header";
@@ -83,17 +84,11 @@ export const CardList = () => {
       )
     if (isError)
       return (
-        <div role="alert" className="flex flex-col items-center gap-4 py-16 text-center">
-          <p className="text-lg">We couldn&apos;t load the characters. Check your connection and try again.</p>
-          <button
-            type="button"
-            onClick={() => refetch()}
-            disabled={isFetching}
-            className="min-h-11 rounded-lg bg-[#bfde42] px-6 py-2 font-bold text-gray-800 disabled:opacity-60"
-          >
-            {isFetching ? "Trying..." : "Try again"}
-          </button>
-        </div>
+        <ErrorState
+          message="We couldn't load the characters. Check your connection and try again."
+          onRetry={() => refetch()}
+          isRetrying={isFetching}
+        />
       )
     if (characters.length === 0)
       return (
