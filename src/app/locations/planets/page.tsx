@@ -1,17 +1,16 @@
 "use client";
 
-import { fetchCharacter, fetchLocationsByType, fetchMultiplesCharacter } from "@/app/lib/actions";
+import { fetchLocationsByType } from "@/app/lib/actions";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { LocationRow } from "./components/LocationRow";
-import xablau from '@/assets/dimension-icon.svg'
+import dimensionIcon from '@/assets/dimension-icon.svg'
 import created from '@/assets/created-icon.svg'
 import residentsIcon from '@/assets/residents-icon.svg'
 import { Pagination } from "@/app/components/Pagination/Pagination";
 import { Loading } from "@/app/components/Loading/Loading";
 import { LocationRowsSkeleton } from "@/app/components/Loading/Skeletons";
 import { ErrorState } from "@/app/components/ErrorState/ErrorState";
-import { Metadata } from "next";
 
 
 export default function Planets() {
@@ -46,12 +45,11 @@ export default function Planets() {
                         <LocationRow
                             infos={
                                 [
-                                    { description: location.dimension, icon: xablau },
+                                    { description: location.dimension, icon: dimensionIcon },
                                     { description: new Date(location.created).toLocaleDateString('pt-br'), icon: created },
                                     { icon: residentsIcon }
                                 ]}
                             planetName={location.name || ""}
-                            residentsUrl={location.residents}
                         />
 
                         <div className="h-[2px] w-full bg-[#bfde42] col-span-12" />

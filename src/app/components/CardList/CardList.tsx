@@ -4,7 +4,7 @@ import { Card } from "../Card/Card";
 import { Loading } from "../Loading/Loading";
 import { CardGridSkeleton } from "../Loading/Skeletons";
 import { ErrorState } from "../ErrorState/ErrorState";
-import { Suspense, useState } from "react";
+import { useState } from "react";
 import { Pagination } from "../Pagination/Pagination";
 import { Header } from "../Header/Header";
 import { useDebouncedCallback } from "use-debounce";
@@ -97,14 +97,13 @@ export const CardList = () => {
     return (
       <div className="grid w-full grid-cols-1 gap-2 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         {characters.map((char) => (
-          <Suspense key={char.id}>
-            <Card
-              href={`/character/${char.id}`}
-              name={char.name}
-              imageUrl={char.image}
-              status={char.status}
-            />
-          </Suspense>
+          <Card
+            key={char.id}
+            href={`/character/${char.id}`}
+            name={char.name}
+            imageUrl={char.image}
+            status={char.status}
+          />
         ))}
       </div>
     )
