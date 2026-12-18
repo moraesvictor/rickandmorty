@@ -3,6 +3,7 @@ import Link from "next/link"
 export default function CharacterNotFound() {
     return (
         <div className="flex flex-col items-center gap-4 px-6 py-16 text-center">
+            <title>Character not found | Rick and Morty</title>
             <h1 className="font-bold text-3xl lg:text-4xl">Character not found</h1>
             <p className="text-gray-700">This character doesn&apos;t exist in any known dimension.</p>
             <Link
