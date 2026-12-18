@@ -17,7 +17,7 @@ const parsePage = (value: string | null) => {
     return Number.isInteger(page) && page > 0 ? page : 1;
 };
 
-const formatCount = (count: number) => `${count} ${count === 1 ? "location" : "locations"} found`;
+const formatCount = (count: number) => `${count} ${count === 1 ? "planet" : "planets"} found`;
 
 export default function Planets() {
     const router = useRouter();
