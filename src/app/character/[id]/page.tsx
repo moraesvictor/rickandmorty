@@ -9,6 +9,7 @@ import location from '@/assets/localization-icon.svg'
 import { StatusTag } from "../components/StatusTag"
 import { InfoTag } from "@/app/components/infoTag/InfoTag"
 import { Metadata } from "next"
+import { baseOpenGraph } from "@/app/lib/site"
 
 type Props = { params: Promise<{ id: string }> }
 
@@ -16,8 +17,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { id } = await params
     const character = await fetchCharacter(id)
 
+    if (!character) return { title: 'Character not found' }
+
+    const description = `${character.name}: ${character.species}, ${character.status}, from ${character.origin.name || 'unknown origin'}`
+    const image = { url: character.image, width: 300, height: 300, alt: character.name }
+
     return {
-        title: character ? `${character.name} | Rick and Morty` : 'Character not found | Rick and Morty',
+        title: character.name,
+        description,
+        openGraph: {
+            ...baseOpenGraph,
+            url: `/character/${id}`,
+            title: character.name,
+            description,
+            images: [image],
+        },
+        twitter: {
+            card: 'summary',
+            title: character.name,
+            description,
+            images: [image],
+        },
     }
 }
 
