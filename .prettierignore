@@ -1,0 +1,10 @@
+.next
+out
+build
+coverage
+playwright-report
+blob-report
+test-results
+docs/screenshots
+package-lock.json
+public
