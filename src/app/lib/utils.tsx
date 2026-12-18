@@ -5,10 +5,10 @@ import unknown from '@/assets/unknown_icon.svg'
 
 export const renderStatus = (status: string) => {
     if (status === "Alive")
-        return <Image src={alive} width={20} height={20} alt="alive-icon" />;
+        return <Image src={alive} width={20} height={20} alt="" />;
     if (status === "Dead")
-        return <Image src={dead} width={20} height={20} alt="dead-icon" />;
-    return <Image src={unknown} width={20} height={20} alt="unknown-icon" />;
+        return <Image src={dead} width={20} height={20} alt="" />;
+    return <Image src={unknown} width={20} height={20} alt="" />;
 };
 
 
