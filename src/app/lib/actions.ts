@@ -19,12 +19,15 @@ interface Character {
     created: string;
 }
 
-export const fetchCharacter = async (id: string) => {
-    const character: Promise<Character> = fetch(`https://rickandmortyapi.com/api/character/${id}`).
-        then(async res => await res.json()).
-        catch(err => console.log(err))
+export const fetchCharacter = async (id: string): Promise<Character | null> => {
+    if (!/^[1-9]\d*$/.test(id)) return null;
 
-    return character;
+    const res = await fetch(`https://rickandmortyapi.com/api/character/${id}`);
+
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error(`Failed to fetch character ${id}: ${res.status}`);
+
+    return res.json();
 }
 
 interface Location {
