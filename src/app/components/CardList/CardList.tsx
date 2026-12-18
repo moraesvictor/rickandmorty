@@ -74,16 +74,16 @@ export const CardList = () => {
   const handleSearch = useDebouncedCallback((searchTerm: string) => {
     const term = searchTerm.trim();
     if (term !== name) router.replace(buildUrl({ name: term }), { scroll: false });
-  }, 300)
+  }, 300);
 
   const updateQuery = (changes: Partial<CharacterFilters>) => {
     handleSearch.cancel();
     router.push(buildUrl(changes), { scroll: false });
   };
 
-  const characters = data?.results ?? []
-  const totalPages = data?.info?.pages ?? 0
-  const hasResults = !isLoading && !isError && characters.length > 0
+  const characters = data?.results ?? [];
+  const totalPages = data?.info?.pages ?? 0;
+  const hasResults = !isLoading && !isError && characters.length > 0;
 
   const renderContent = () => {
     if (isLoading)
@@ -92,7 +92,7 @@ export const CardList = () => {
           <CardGridSkeleton />
           <Loading />
         </>
-      )
+      );
     if (isError)
       return (
         <ErrorState
@@ -100,14 +100,14 @@ export const CardList = () => {
           onRetry={() => refetch()}
           isRetrying={isFetching}
         />
-      )
+      );
     if (characters.length === 0)
       return (
         <p role="status" className="py-16 text-center text-lg">
           {name ? `No characters found for "${name}"` : "No characters found"}
           {(status || gender) && " with the selected filters"}
         </p>
-      )
+      );
     return (
       <div className="grid w-full grid-cols-1 gap-2 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         {characters.map((char) => (
@@ -120,8 +120,8 @@ export const CardList = () => {
           />
         ))}
       </div>
-    )
-  }
+    );
+  };
 
   return (
     <div className="w-full">

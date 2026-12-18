@@ -11,10 +11,10 @@ type HeaderProps = {
 
 export const Header = ({ title, className, children }: HeaderProps) => {
   return (
-    <header className={clsx("flex py-4 items-center gap-2", className)}>
+    <header className={clsx("flex items-center gap-2 py-4", className)}>
       <div className="flex items-center">
         <Image src={Morty} alt="" width="40" height="40" />
-        <h1 className="font-bold text-3xl ml-2">{title}</h1>
+        <h1 className="ml-2 text-3xl font-bold">{title}</h1>
       </div>
       {children}
     </header>

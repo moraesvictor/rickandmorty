@@ -70,8 +70,10 @@ test.describe("characters", () => {
 
   test("shows an error with a retry when the API fails", async ({ page }) => {
     let fail = true;
-    await page.route((url) => url.hostname === "rickandmortyapi.com" && url.pathname === "/api/character", (route) =>
-      fail ? route.fulfill({ status: 500, headers: { "access-control-allow-origin": "*" } }) : route.fallback()
+    await page.route(
+      (url) => url.hostname === "rickandmortyapi.com" && url.pathname === "/api/character",
+      (route) =>
+        fail ? route.fulfill({ status: 500, headers: { "access-control-allow-origin": "*" } }) : route.fallback()
     );
     await page.clock.install();
     await page.goto("/");

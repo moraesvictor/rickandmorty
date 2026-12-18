@@ -10,16 +10,16 @@ Browse the characters and planets of Rick and Morty, with search, filters and de
 
 ## Screenshots
 
-| Characters filtered by status | Planets search |
-| --- | --- |
+| Characters filtered by status                                                         | Planets search                                                              |
+| ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | ![Characters list filtered to dead characters](docs/screenshots/characters-dead.webp) | ![Planets search results for "earth"](docs/screenshots/planets-search.webp) |
 
-| Planet detail with residents |
-| --- |
+| Planet detail with residents                                                         |
+| ------------------------------------------------------------------------------------ |
 | ![Earth (C-137) planet page with its residents](docs/screenshots/planet-detail.webp) |
 
-| Home on mobile | Character page on mobile |
-| --- | --- |
+| Home on mobile                                                                                         | Character page on mobile                                                                                                |
+| ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
 | <img src="docs/screenshots/home-mobile.webp" alt="Characters page on a 390px wide screen" width="300"> | <img src="docs/screenshots/character-mobile.webp" alt="Rick Sanchez character page on a 390px wide screen" width="300"> |
 
 ## Features
@@ -90,13 +90,13 @@ npm run dev
 
 Open http://localhost:3000.
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Start the dev server |
-| `npm run lint` | Run ESLint |
-| `npm test` | Run the unit tests |
+| Command            | What it does                                                                          |
+| ------------------ | ------------------------------------------------------------------------------------- |
+| `npm run dev`      | Start the dev server                                                                  |
+| `npm run lint`     | Run ESLint                                                                            |
+| `npm test`         | Run the unit tests                                                                    |
 | `npm run test:e2e` | Build and run the Playwright tests (run `npx playwright install chromium` once first) |
-| `npm run build` | Create a production build |
+| `npm run build`    | Create a production build                                                             |
 
 ## Authors
 

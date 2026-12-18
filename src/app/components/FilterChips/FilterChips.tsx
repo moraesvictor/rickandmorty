@@ -37,7 +37,7 @@ export const FilterChips = ({ name, legend, options, value, onChange }: FilterCh
               <label
                 htmlFor={id}
                 className={clsx(
-                  "flex min-h-11 cursor-pointer select-none items-center gap-2 rounded-full border px-3 text-sm sm:px-4 font-bold transition-colors",
+                  "flex min-h-11 cursor-pointer select-none items-center gap-2 rounded-full border px-3 text-sm font-bold transition-colors sm:px-4",
                   "peer-focus-visible:outline-none peer-focus-visible:ring-4 peer-focus-visible:ring-gray-900 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-white",
                   checked
                     ? "border-[#1F1F1F] bg-[#1F1F1F] text-white"

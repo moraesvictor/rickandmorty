@@ -1,6 +1,6 @@
 import clsx from "clsx";
-import arrow from "../../../../public/arrow.svg"
-import doubleArrow from "../../../../public/double_arrow.svg"
+import arrow from "../../../../public/arrow.svg";
+import doubleArrow from "../../../../public/double_arrow.svg";
 
 import Image from "next/image";
 type PaginationProps = {
@@ -10,14 +10,10 @@ type PaginationProps = {
   className?: string;
 };
 
-const navButtonClass = "flex h-11 w-11 shrink-0 items-center justify-center rounded-md disabled:opacity-40 disabled:cursor-not-allowed";
+const navButtonClass =
+  "flex h-11 w-11 shrink-0 items-center justify-center rounded-md disabled:opacity-40 disabled:cursor-not-allowed";
 
-export const Pagination = ({
-  totalPages,
-  onChangePage,
-  currentPage,
-  className
-}: PaginationProps) => {
+export const Pagination = ({ totalPages, onChangePage, currentPage, className }: PaginationProps) => {
   const adjacentPages = () => {
     if (currentPage === 1) return 4;
     if (currentPage === 2) return 3;
@@ -26,16 +22,13 @@ export const Pagination = ({
   const startPage = Math.max(1, currentPage - adjacentPages());
   const endPage = Math.min(totalPages, currentPage + adjacentPages());
 
-  const pages = Array.from(
-    { length: endPage - startPage + 1 },
-    (_, index) => startPage + index
-  );
+  const pages = Array.from({ length: endPage - startPage + 1 }, (_, index) => startPage + index);
 
   const isFirst = currentPage <= 1;
   const isLast = currentPage >= totalPages;
 
   return (
-    <nav aria-label="Pagination" className={clsx("flex w-full justify-center items-center gap-1", className)}>
+    <nav aria-label="Pagination" className={clsx("flex w-full items-center justify-center gap-1", className)}>
       <button
         type="button"
         aria-label="First page"
@@ -62,10 +55,10 @@ export const Pagination = ({
           key={page}
           aria-label={`Page ${page}`}
           aria-current={currentPage === page ? "page" : undefined}
-          className={clsx("border-2 border-[#42b4ca] rounded-[50%] h-11 w-11 shrink-0 items-center justify-center", {
-            "bg-[#bfde42] text-gray-800 border-none": currentPage === page,
+          className={clsx("h-11 w-11 shrink-0 items-center justify-center rounded-[50%] border-2 border-[#42b4ca]", {
+            "border-none bg-[#bfde42] text-gray-800": currentPage === page,
             "hidden sm:flex": Math.abs(page - currentPage) > 1,
-            "flex": Math.abs(page - currentPage) <= 1,
+            flex: Math.abs(page - currentPage) <= 1,
           })}
         >
           {page}

@@ -7,7 +7,7 @@ import clsx from "clsx";
 import { MainHeader } from "./components/MainHeader/MainHeader";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, baseOpenGraph } from "./lib/site";
 
-const poppins = Poppins({ subsets: ["latin"], weight: '400' })
+const poppins = Poppins({ subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -28,11 +28,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body className={clsx(poppins.className, "min-h-screen")}>

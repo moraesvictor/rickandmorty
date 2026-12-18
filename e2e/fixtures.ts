@@ -89,7 +89,9 @@ export const mockApi = async (page: Page) => {
     } else if (url.pathname.replace(/\/$/, "") === "/api/location") {
       body = paginate(
         planets.filter(
-          (item) => matchesName(item.name, params.get("name")) && (!params.get("type") || item.type.toLowerCase() === params.get("type"))
+          (item) =>
+            matchesName(item.name, params.get("name")) &&
+            (!params.get("type") || item.type.toLowerCase() === params.get("type"))
         ),
         params.get("page")
       );
