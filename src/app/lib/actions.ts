@@ -66,24 +66,31 @@ export const fetchCharacter = cache(async (id: string): Promise<Character | null
     return res.json();
 })
 
-interface Location {
+export interface LocationItem {
+    id: number;
+    name: string;
+    type: string;
+    dimension: string;
+    residents: string[];
+    url: string;
+    created: string;
+}
+
+export interface Location {
     info: {
         count: number;
-        next: string;
+        next: string | null;
+        prev: string | null;
         pages: number;
     }
 
-    results: {
-        id: number;
-        name: string;
-        type: string;
-        dimension: string;
-        residents: string[]; // List of URLs
-        url: string; // URL to the location's own endpoint
-        created: string; // Time at which the location was created in the database
-    }[]
+    results: LocationItem[]
 };
 
+const emptyLocations: Location = {
+    info: { count: 0, next: null, prev: null, pages: 0 },
+    results: [],
+};
 
 const fetchJson = async <T>(url: string): Promise<T> => {
     const res = await fetchWithRetry(url);
@@ -91,8 +98,16 @@ const fetchJson = async <T>(url: string): Promise<T> => {
     return res.json();
 };
 
-export const fetchLocationsByType = ({ type, page = 1 }: { page: number, type: string }) =>
-    fetchJson<Location>(`${API_URL}/location?${new URLSearchParams({ page: String(page), type })}`);
+export const fetchLocationsByType = async ({ type, page = 1, name = "" }: { page: number, type: string, name?: string }) => {
+    const params = new URLSearchParams({ page: String(page), type });
+    if (name) params.set("name", name);
+    try {
+        return await fetchJson<Location>(`${API_URL}/location?${params}`);
+    } catch (error) {
+        if (error instanceof HttpError && error.status === 404) return emptyLocations;
+        throw error;
+    }
+};
 
 export const fetchLocations = ({ page = 1 }: { page: number }) =>
     fetchJson<Location>(`${API_URL}/location/?page=${page}`);

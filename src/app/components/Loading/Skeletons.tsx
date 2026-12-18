@@ -70,3 +70,17 @@ export const LocationRowsSkeleton = ({ count = 4 }: { count?: number }) => (
     ))}
   </div>
 );
+
+export const PlanetCardsSkeleton = ({ count = 9 }: { count?: number }) => (
+  <div aria-hidden="true" className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+    {Array.from({ length: count }, (_, index) => (
+      <div key={index} className="flex min-h-[76px] items-center gap-4 rounded-xl border-2 border-gray-200 bg-white px-[18px] py-4">
+        <Bone className="h-11 w-11 shrink-0" light round />
+        <div className="flex w-full flex-col gap-2">
+          <Bone className="h-4 w-1/2" light />
+          <Bone className="h-3 w-3/4" light />
+        </div>
+      </div>
+    ))}
+  </div>
+);
