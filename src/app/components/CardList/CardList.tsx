@@ -7,7 +7,6 @@ import { Suspense, useState } from "react";
 import { Pagination } from "../Pagination/Pagination";
 import { Header } from "../Header/Header";
 import { useDebouncedCallback } from "use-debounce";
-import { useRouter } from "next/navigation";
 import { HttpError } from "@/app/lib/actions";
 
 interface RickAndMortyCharacter {
@@ -59,7 +58,6 @@ const fetchCharacters = async (page: number, name: string): Promise<Data> => {
 export const CardList = () => {
   const [page, setPage] = useState(1);
   const [name, setName] = useState("");
-  const router = useRouter()
   const { data, isLoading, isError, refetch, isFetching } = useQuery<Data>({
     queryKey: ["characters", page, name],
     queryFn: () => fetchCharacters(page, name),
@@ -106,7 +104,7 @@ export const CardList = () => {
         {characters.map((char) => (
           <Suspense key={char.id}>
             <Card
-              onClick={() => router.push(`/character/${char.id}`)}
+              href={`/character/${char.id}`}
               name={char.name}
               imageUrl={char.image}
               status={char.status}
