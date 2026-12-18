@@ -2,7 +2,9 @@ import { expect, test } from "./fixtures";
 
 test.describe("character page", () => {
   test("shows not found for a malformed id without calling the API", async ({ page }) => {
-    await page.goto("/character/not-a-number");
+    const response = await page.goto("/character/not-a-number");
+
+    expect(response?.status()).toBe(404);
 
     await expect(page.getByRole("heading", { name: "Character not found" })).toBeVisible();
     await page.getByRole("link", { name: "Back to Characters" }).click();
@@ -22,7 +24,9 @@ test.describe("character page", () => {
     });
 
     test("shows the not found screen for an id that does not exist", async ({ page }) => {
-      await page.goto("/character/99999");
+      const response = await page.goto("/character/99999");
+
+      expect(response?.status()).toBe(404);
 
       await expect(page.getByRole("heading", { name: "Character not found" })).toBeVisible();
     });
