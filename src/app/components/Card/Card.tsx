@@ -7,9 +7,10 @@ type CardProps = {
   imageUrl: string;
   status: string;
   name: string;
+  priority?: boolean;
 };
 
-export const Card = ({ href, imageUrl, status, name }: CardProps) => {
+export const Card = ({ href, imageUrl, status, name, priority = false }: CardProps) => {
   return (
     <Link
       href={href}
@@ -21,6 +22,8 @@ export const Card = ({ href, imageUrl, status, name }: CardProps) => {
         alt=""
         width="300"
         height="300"
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
         sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, (min-width: 480px) 50vw, 100vw"
       />
       <div className="bg-white px-2 py-3 pb-2 flex flex-col rounded-b-md flex-grow">

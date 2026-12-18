@@ -12,7 +12,7 @@ export const Loading = () => {
         alt=""
         width={56}
         height={56}
-        priority
+        loading="eager"
         className="h-14 w-14 object-contain drop-shadow-md motion-safe:animate-spin"
       />
     </div>

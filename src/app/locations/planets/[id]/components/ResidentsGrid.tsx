@@ -5,6 +5,7 @@ import { Card } from "@/app/components/Card/Card";
 import type { Resident } from "@/app/lib/actions";
 
 const PAGE_SIZE = 20;
+const FIRST_ROW = 4;
 
 export const ResidentsGrid = ({ residents }: { residents: Resident[] }) => {
     const [visible, setVisible] = useState(PAGE_SIZE);
@@ -28,13 +29,14 @@ export const ResidentsGrid = ({ residents }: { residents: Resident[] }) => {
     return (
         <>
             <ul ref={listRef} className="grid w-full grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-4">
-                {shown.map((resident) => (
+                {shown.map((resident, index) => (
                     <li key={resident.id} className="flex flex-col [&>a]:flex-grow">
                         <Card
                             href={`/character/${resident.id}`}
                             imageUrl={resident.image}
                             status={resident.status}
                             name={resident.name}
+                            priority={index < FIRST_ROW}
                         />
                     </li>
                 ))}

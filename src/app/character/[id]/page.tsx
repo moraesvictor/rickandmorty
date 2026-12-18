@@ -52,7 +52,8 @@ export default async function Character({ params }: Props) {
             <Image
                 width={300}
                 height={300}
-                priority
+                preload
+                fetchPriority="high"
                 className="w-44 h-44 sm:w-56 sm:h-56 lg:w-[300px] lg:h-[300px] shrink-0 border-8 border-[#bfde42] rounded-[50%]"
                 src={character.image}
                 alt={character.name}
