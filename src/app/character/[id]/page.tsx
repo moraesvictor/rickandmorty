@@ -14,9 +14,10 @@ export const metadata: Metadata = {
     title: 'Character details | Ricky and Morty',
   };
 
-export default async function Character({ params }: { params: { id: string } }) {
+export default async function Character({ params }: { params: Promise<{ id: string }> }) {
 
-    const character = await fetchCharacter(params.id)
+    const { id } = await params
+    const character = await fetchCharacter(id)
 
     return (
         <div className="flex px-20 py-16 justify-center items-center">

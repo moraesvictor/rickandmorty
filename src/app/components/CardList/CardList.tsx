@@ -1,5 +1,5 @@
 "use client";
-import { useQuery } from "react-query";
+import { useQuery } from "@tanstack/react-query";
 import { Card } from "../Card/Card";
 import { Loading } from "../Loading/Loading";
 import { Suspense, useState } from "react";

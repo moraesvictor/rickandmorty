@@ -3,7 +3,7 @@ import { InfoTag } from "@/app/components/infoTag/InfoTag";
 import { fetchMultiplesCharacter } from "@/app/lib/actions";
 import { StaticImport } from "next/dist/shared/lib/get-img-props";
 import Image from "next/image";
-import { useQuery } from "react-query";
+import { useQuery } from "@tanstack/react-query";
 
 type Info = {
     icon: string | StaticImport

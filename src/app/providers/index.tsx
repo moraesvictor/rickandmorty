@@ -1,14 +1,13 @@
 "use client";
-import { QueryClientProvider } from "react-query";
-import { ReactQueryDevtools } from "react-query/devtools";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import React, { ReactNode } from "react";
-import { QueryClient } from "react-query";
 
 export const queryClient = new QueryClient();
 
 export const Providers: React.FC<{ children: ReactNode }> = ({ children }) => (
   <QueryClientProvider client={queryClient}>
     {children}
-    <ReactQueryDevtools />
+    {process.env.NODE_ENV === "development" && <ReactQueryDevtools />}
   </QueryClientProvider>
 );

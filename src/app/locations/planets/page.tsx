@@ -2,7 +2,7 @@
 
 import { fetchCharacter, fetchLocationsByType, fetchMultiplesCharacter } from "@/app/lib/actions";
 import { useState } from "react";
-import { useQuery } from "react-query";
+import { useQuery } from "@tanstack/react-query";
 import { LocationRow } from "./components/LocationRow";
 import xablau from '@/assets/dimension-icon.svg'
 import created from '@/assets/created-icon.svg'
