@@ -26,7 +26,7 @@ export default function RootLayout({
           <Sidemenu />
           <div className="w-full overflow-x-clip">
             <MainHeader />
-            {children}
+            <main>{children}</main>
           </div>
         </Providers>
       </body>
