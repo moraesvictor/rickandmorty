@@ -1,14 +1,26 @@
 import Image from "next/image";
-import banner from '../../../../public/rick_banner.jpg'
+import bannerLeft from "../../../../public/banner-left.webp";
+import bannerRight from "../../../../public/banner-right.webp";
 
 export const MainHeader = () => {
   return (
-    <header>
+    <header className="flex h-20 items-stretch justify-between overflow-hidden bg-[#252525] md:h-[140px]">
       <Image
         alt="Rick and Morty Explorer"
-        src={banner}
-        sizes="100vw"
-        className="w-full h-auto max-h-32 object-cover md:max-h-none"
+        src={bannerLeft}
+        width={bannerLeft.width}
+        height={bannerLeft.height}
+        priority
+        sizes="(min-width: 768px) 370px, 212px"
+        className="h-full w-auto max-w-none"
+      />
+      <Image
+        alt=""
+        src={bannerRight}
+        width={bannerRight.width}
+        height={bannerRight.height}
+        sizes="180px"
+        className="hidden h-full w-auto max-w-none md:block"
       />
     </header>
   );
