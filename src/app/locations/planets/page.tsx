@@ -8,7 +8,8 @@ import xablau from '@/assets/dimension-icon.svg'
 import created from '@/assets/created-icon.svg'
 import residentsIcon from '@/assets/residents-icon.svg'
 import { Pagination } from "@/app/components/Pagination/Pagination";
-import Loading from "@/app/components/CardList/loading";
+import { Loading } from "@/app/components/Loading/Loading";
+import { LocationRowsSkeleton } from "@/app/components/Loading/Skeletons";
 import { Metadata } from "next";
 
 
@@ -21,7 +22,13 @@ export default function Planets() {
 
     console.log(data?.info)
 
-    if (isLoading) return <Loading />
+    if (isLoading)
+        return (
+            <>
+                <LocationRowsSkeleton />
+                <Loading />
+            </>
+        )
 
     return (
         <div>
