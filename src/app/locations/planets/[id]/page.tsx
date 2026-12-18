@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { fetchLocation, fetchResidents } from "@/app/lib/actions";
+import { fetchLocation, fetchResidents } from "@/app/lib/api";
 import { baseOpenGraph } from "@/app/lib/site";
 import { formatDimension, formatResidents } from "../components/PlanetCard";
 import { ResidentsGrid } from "./components/ResidentsGrid";

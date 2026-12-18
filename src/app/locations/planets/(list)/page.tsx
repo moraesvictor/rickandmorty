@@ -1,6 +1,6 @@
 "use client";
 
-import { fetchLocationsByType } from "@/app/lib/actions";
+import { fetchLocationsByType } from "@/app/lib/api";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";

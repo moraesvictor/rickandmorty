@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { fetchLocation } from "@/app/lib/actions";
+import { fetchLocation } from "@/app/lib/api";
 
 type Props = { children: React.ReactNode; params: Promise<{ id: string }> };
 

@@ -1,4 +1,4 @@
-import { fetchCharacter } from "@/app/lib/actions"
+import { fetchCharacter } from "@/app/lib/api"
 import Image from "next/image"
 import { notFound } from "next/navigation"
 import species from '@/assets/species-icon.svg'

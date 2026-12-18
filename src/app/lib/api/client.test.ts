@@ -1,7 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { HttpError, fetchCharacter, fetchCharacters, fetchLocation, fetchLocations, fetchLocationsByType, fetchResidents } from "./actions";
-
-const API_URL = "https://rickandmortyapi.com/api";
+import { API_URL, HttpError, fetchCharacter, fetchCharacters, fetchLocation, fetchLocations, fetchLocationsByType, fetchResidents } from "./client";
 
 const json = (body: unknown, init: ResponseInit = {}) =>
   new Response(JSON.stringify(body), {
