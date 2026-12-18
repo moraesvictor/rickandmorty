@@ -16,14 +16,12 @@ export const formatResidents = (residents: number) =>
 export const PlanetCard = ({ id, name, dimension, residents }: PlanetCardProps) => (
     <Link
         href={`/locations/planets/${id}`}
-        aria-labelledby={`planet-${id}-name`}
-        aria-describedby={`planet-${id}-info`}
         className="flex h-full min-h-[76px] items-center gap-4 rounded-xl border-2 border-[#bfde42] bg-white px-[18px] py-4 text-gray-800 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 focus-visible:ring-offset-white"
     >
         <span aria-hidden="true" className="h-11 w-11 shrink-0 rounded-full bg-[#42b4ca]" />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-            <h2 id={`planet-${id}-name`} className="break-words text-lg font-semibold leading-snug">{name}</h2>
-            <p id={`planet-${id}-info`} className="text-sm text-gray-600">
+            <h2 className="break-words text-lg font-semibold leading-snug">{name}</h2>
+            <p className="text-sm text-gray-600">
                 {formatDimension(dimension)} · <span className="whitespace-nowrap">{formatResidents(residents)}</span>
             </p>
         </div>

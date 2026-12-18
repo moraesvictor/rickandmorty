@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { fetchLocation, fetchResidents } from "@/app/lib/actions";
+import { baseOpenGraph } from "@/app/lib/site";
 import { formatDimension, formatResidents } from "../components/PlanetCard";
 import { ResidentsGrid } from "./components/ResidentsGrid";
 
@@ -22,9 +23,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (location === null) notFound();
     if (!location) return { title: "Planet" };
 
+    const description = describe(location.name, location.type, location.dimension, location.residents.length);
+
     return {
         title: location.name,
-        description: describe(location.name, location.type, location.dimension, location.residents.length),
+        description,
+        openGraph: {
+            ...baseOpenGraph,
+            url: `/locations/planets/${id}`,
+            title: location.name,
+            description,
+        },
+        twitter: {
+            card: "summary",
+            title: location.name,
+            description,
+        },
     };
 }
 

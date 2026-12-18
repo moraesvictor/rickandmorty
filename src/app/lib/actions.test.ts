@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { HttpError, fetchCharacter, fetchCharacters, fetchLocations, fetchLocationsByType } from "./actions";
+import { HttpError, fetchCharacter, fetchCharacters, fetchLocation, fetchLocations, fetchLocationsByType, fetchResidents } from "./actions";
 
 const API_URL = "https://rickandmortyapi.com/api";
 
@@ -169,5 +169,56 @@ describe("fetchLocations", () => {
     fetchMock.mockResolvedValueOnce(status(404));
 
     await expect(fetchLocations({ page: 99 })).rejects.toBeInstanceOf(HttpError);
+  });
+});
+
+describe("fetchLocation", () => {
+  it("returns null without calling the API for an invalid id", async () => {
+    await expect(fetchLocation("abc")).resolves.toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("returns the location with a daily revalidation", async () => {
+    fetchMock.mockResolvedValueOnce(json({ id: 1, name: "Earth (C-137)" }));
+
+    await expect(fetchLocation("1")).resolves.toEqual({ id: 1, name: "Earth (C-137)" });
+    expect(fetchMock).toHaveBeenCalledWith(`${API_URL}/location/1`, { next: { revalidate: 86400 } });
+  });
+
+  it("returns null on 404 and throws an HttpError on server errors", async () => {
+    fetchMock.mockResolvedValueOnce(status(404)).mockResolvedValueOnce(status(500));
+
+    await expect(fetchLocation("99999")).resolves.toBeNull();
+    await expect(fetchLocation("2")).rejects.toMatchObject({ name: "HttpError", status: 500 });
+  });
+});
+
+describe("fetchResidents", () => {
+  const resident = (id: number) => ({ id, name: `Resident ${id}`, status: "Alive", image: `img/${id}`, species: "Human" });
+
+  it("returns an empty list without calling the API", async () => {
+    await expect(fetchResidents([])).resolves.toEqual([]);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("fetches every resident in a single request", async () => {
+    fetchMock.mockResolvedValueOnce(json([resident(1), resident(2)]));
+
+    const result = await fetchResidents([`${API_URL}/character/1`, `${API_URL}/character/2`]);
+
+    expect(result).toEqual([
+      { id: 1, name: "Resident 1", status: "Alive", image: "img/1" },
+      { id: 2, name: "Resident 2", status: "Alive", image: "img/2" },
+    ]);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledWith(`${API_URL}/character/1,2`, { next: { revalidate: 86400 } });
+  });
+
+  it("normalizes the single object returned for one resident", async () => {
+    fetchMock.mockResolvedValueOnce(json(resident(7)));
+
+    await expect(fetchResidents([`${API_URL}/character/7`])).resolves.toEqual([
+      { id: 7, name: "Resident 7", status: "Alive", image: "img/7" },
+    ]);
   });
 });
