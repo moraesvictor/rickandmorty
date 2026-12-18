@@ -1,2 +1,2 @@
-# style: format codebase with prettier
-7e755eaf6c780c2156a6c3afd3b9a3fdae3fbea8
+# style: prettier with tailwind class sorting and format check in ci (#35)
+656c16ec82dd1b07d7074647d2ed4250f4131fb2
