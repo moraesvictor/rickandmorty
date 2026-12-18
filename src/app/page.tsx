@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { CardList } from "./components/CardList/CardList";
 
 export const metadata: Metadata = {
-  title: 'Characters | Ricky and Morty',
+  title: 'Characters | Rick and Morty',
 };
 
 export default function Home() {
