@@ -10,6 +10,8 @@ type PaginationProps = {
   className?: string;
 };
 
+const navButtonClass = "flex h-11 w-11 shrink-0 items-center justify-center rounded-md disabled:opacity-40 disabled:cursor-not-allowed";
+
 export const Pagination = ({
   totalPages,
   onChangePage,
@@ -29,25 +31,41 @@ export const Pagination = ({
     (_, index) => startPage + index
   );
 
+  const isFirst = currentPage <= 1;
+  const isLast = currentPage >= totalPages;
+
   return (
-    <footer className={clsx("flex w-[85vw] justify-center items-center", className)}>
-      <button onClick={() => onChangePage(1)} className="mr-2">
-        <Image className="rotate-180" alt='double-arrow-right' width={22} src={doubleArrow} />
+    <nav aria-label="Pagination" className={clsx("flex w-full justify-center items-center gap-1", className)}>
+      <button
+        type="button"
+        aria-label="First page"
+        onClick={() => onChangePage(1)}
+        disabled={isFirst}
+        className={navButtonClass}
+      >
+        <Image className="rotate-180" alt="" width={22} src={doubleArrow} />
       </button>
       <button
+        type="button"
+        aria-label="Previous page"
         onClick={() => onChangePage(Math.max(1, currentPage - 1))}
-        disabled={currentPage === 1}
-        className="min-w-[24px] mr-1 p-2 rounded-md"
+        disabled={isFirst}
+        className={navButtonClass}
       >
-        <Image className="rotate-180" src={arrow} alt="arrow-left" width={22} />
+        <Image className="rotate-180" src={arrow} alt="" width={22} />
       </button>
 
       {pages.map((page) => (
         <button
+          type="button"
           onClick={() => onChangePage(page)}
           key={page}
-          className={clsx("border-2 border-[#42b4ca] mr-1 p-2 rounded-[50%] h-9 w-9 flex items-center justify-center", {
+          aria-label={`Page ${page}`}
+          aria-current={currentPage === page ? "page" : undefined}
+          className={clsx("border-2 border-[#42b4ca] rounded-[50%] h-11 w-11 shrink-0 items-center justify-center", {
             "bg-[#bfde42] text-gray-800 border-none": currentPage === page,
+            "hidden sm:flex": Math.abs(page - currentPage) > 1,
+            "flex": Math.abs(page - currentPage) <= 1,
           })}
         >
           {page}
@@ -55,15 +73,23 @@ export const Pagination = ({
       ))}
 
       <button
+        type="button"
+        aria-label="Next page"
         onClick={() => onChangePage(Math.min(totalPages, currentPage + 1))}
-        disabled={currentPage === totalPages}
-        className="min-w-[24px] ml-2"
+        disabled={isLast}
+        className={navButtonClass}
       >
-        <Image src={arrow} alt="arrow-right" width={22} />
+        <Image src={arrow} alt="" width={22} />
       </button>
-      <button onClick={() => onChangePage(totalPages)} className="ml-3">
-        <Image alt='double-arrow-right' width={22} src={doubleArrow} />
+      <button
+        type="button"
+        aria-label="Last page"
+        onClick={() => onChangePage(totalPages)}
+        disabled={isLast}
+        className={navButtonClass}
+      >
+        <Image alt="" width={22} src={doubleArrow} />
       </button>
-    </footer>
+    </nav>
   );
 };
