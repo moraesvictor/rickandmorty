@@ -14,10 +14,10 @@ export const Card = ({ href, imageUrl, status, name, priority = false }: CardPro
   return (
     <Link
       href={href}
-      className="flex flex-col shadow-md border-stone-900 rounded-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+      className="flex flex-col rounded-md border-stone-900 shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 focus-visible:ring-offset-white"
     >
       <Image
-        className="rounded-t-md w-full h-auto"
+        className="h-auto w-full rounded-t-md"
         src={imageUrl || ""}
         alt=""
         width="300"
@@ -26,13 +26,13 @@ export const Card = ({ href, imageUrl, status, name, priority = false }: CardPro
         fetchPriority={priority ? "high" : "auto"}
         sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, (min-width: 480px) 50vw, 100vw"
       />
-      <div className="bg-white px-2 py-3 pb-2 flex flex-col rounded-b-md flex-grow">
+      <div className="flex flex-grow flex-col rounded-b-md bg-white px-2 py-3 pb-2">
         <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
-          <span className="text-gray-600 text-sm ml-2 poppins font-bold min-w-0 max-w-full break-words">{name}</span>
+          <span className="poppins ml-2 min-w-0 max-w-full break-words text-sm font-bold text-gray-600">{name}</span>
 
-          <div className="flex items-center shrink-0 ml-auto">
+          <div className="ml-auto flex shrink-0 items-center">
             {renderStatus(status)}
-            <span className="text-gray-600 text-sm ml-2 poppins">{capitalizeFirstLetter(status)}</span>
+            <span className="poppins ml-2 text-sm text-gray-600">{capitalizeFirstLetter(status)}</span>
           </div>
         </div>
       </div>

@@ -1,5 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { API_URL, HttpError, fetchCharacter, fetchCharacters, fetchLocation, fetchLocations, fetchLocationsByType, fetchResidents } from "./client";
+import {
+  API_URL,
+  HttpError,
+  fetchCharacter,
+  fetchCharacters,
+  fetchLocation,
+  fetchLocations,
+  fetchLocationsByType,
+  fetchResidents,
+} from "./client";
 
 const json = (body: unknown, init: ResponseInit = {}) =>
   new Response(JSON.stringify(body), {
@@ -192,7 +201,13 @@ describe("fetchLocation", () => {
 });
 
 describe("fetchResidents", () => {
-  const resident = (id: number) => ({ id, name: `Resident ${id}`, status: "Alive", image: `img/${id}`, species: "Human" });
+  const resident = (id: number) => ({
+    id,
+    name: `Resident ${id}`,
+    status: "Alive",
+    image: `img/${id}`,
+    species: "Human",
+  });
 
   it("returns an empty list without calling the API", async () => {
     await expect(fetchResidents([])).resolves.toEqual([]);

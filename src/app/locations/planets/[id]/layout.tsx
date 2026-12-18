@@ -4,10 +4,10 @@ import { fetchLocation } from "@/app/lib/api";
 type Props = { children: React.ReactNode; params: Promise<{ id: string }> };
 
 export default async function PlanetLayout({ children, params }: Props) {
-    const { id } = await params;
-    const location = await fetchLocation(id).catch(() => undefined);
+  const { id } = await params;
+  const location = await fetchLocation(id).catch(() => undefined);
 
-    if (location === null) notFound();
+  if (location === null) notFound();
 
-    return children;
+  return children;
 }
