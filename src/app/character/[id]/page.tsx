@@ -1,5 +1,6 @@
 import { fetchCharacter } from "@/app/lib/actions"
 import Image from "next/image"
+import { notFound } from "next/navigation"
 import species from '@/assets/species-icon.svg'
 import subspecies from '@/assets/subspecies-icon.svg'
 import gender from '@/assets/gender-icon.svg'
@@ -9,29 +10,43 @@ import { StatusTag } from "../components/StatusTag"
 import { InfoTag } from "@/app/components/infoTag/InfoTag"
 import { Metadata } from "next"
 
+type Props = { params: Promise<{ id: string }> }
 
-export const metadata: Metadata = {
-    title: 'Character details | Ricky and Morty',
-  };
-
-export default async function Character({ params }: { params: Promise<{ id: string }> }) {
-
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { id } = await params
     const character = await fetchCharacter(id)
 
+    return {
+        title: character ? `${character.name} | Rick and Morty` : 'Character not found | Rick and Morty',
+    }
+}
+
+export default async function Character({ params }: Props) {
+    const { id } = await params
+    const character = await fetchCharacter(id)
+
+    if (!character) notFound()
+
     return (
-        <div className="flex px-20 py-16 justify-center items-center">
-            <Image width={300} height={300} className="border-8 border-[#bfde42] rounded-[50%]" src={character.image} alt="character-image" />
-            <div className="grid grid-cols-12 ml-20 w-[800px] h-56">
-                <div className="col-span-12 flex items-center">
-                    <h3 className="font-bold text-[50px]/[30px] mr-5">{character.name}</h3>
+        <div className="flex flex-col items-center gap-8 px-6 py-10 sm:px-10 lg:flex-row lg:justify-center lg:gap-20 lg:px-20 lg:py-16">
+            <Image
+                width={300}
+                height={300}
+                priority
+                className="w-44 h-44 sm:w-56 sm:h-56 lg:w-[300px] lg:h-[300px] shrink-0 border-8 border-[#bfde42] rounded-[50%]"
+                src={character.image}
+                alt={character.name}
+            />
+            <div className="grid w-full max-w-[800px] grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-12 lg:gap-y-4 lg:gap-x-0">
+                <div className="flex flex-col items-center gap-3 text-center sm:col-span-2 sm:flex-row sm:flex-wrap sm:justify-center lg:col-span-12 lg:justify-start lg:text-left">
+                    <h1 className="font-bold text-4xl lg:text-[50px] lg:leading-tight lg:mr-2">{character.name}</h1>
                     <StatusTag status={character.status} />
                 </div>
-                <InfoTag icon={species} className="col-span-4" title="Species" description={character.species} />
-                <InfoTag icon={subspecies} className="col-span-4" title="Type" description={character.type || "-"} />
-                <InfoTag icon={gender} className="col-span-4" title="Gender" description={character.gender} />
-                <InfoTag icon={origin} className="col-span-4" title="Origin" description={(character.origin.name || "-")} />
-                <InfoTag icon={location} className="col-span-6" title="Location" description={character.location.name} />
+                <InfoTag icon={species} className="lg:col-span-4" title="Species" description={character.species} />
+                <InfoTag icon={subspecies} className="lg:col-span-4" title="Type" description={character.type || "-"} />
+                <InfoTag icon={gender} className="lg:col-span-4" title="Gender" description={character.gender} />
+                <InfoTag icon={origin} className="lg:col-span-4" title="Origin" description={(character.origin.name || "-")} />
+                <InfoTag icon={location} className="lg:col-span-6" title="Location" description={character.location.name} />
             </div>
         </div>
     )
