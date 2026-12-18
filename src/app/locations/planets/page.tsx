@@ -15,11 +15,9 @@ import { Metadata } from "next";
 export default function Planets() {
     const [page, setPage] = useState(1)
 
-    const { data, isLoading } = useQuery({ queryFn: async () => await fetchLocationsByType({ page, type: 'planet' }), queryKey: ['planet-locations', page] })
+    const { data, isLoading } = useQuery({ queryFn: () => fetchLocationsByType({ page, type: 'planet' }), queryKey: ['planet-locations', page] })
 
     const locations = data?.results || [];
-
-    console.log(data?.info)
 
     if (isLoading) return <Loading />
 
@@ -45,7 +43,9 @@ export default function Planets() {
 
                 );
             })}
-            <Pagination className="w-[100vw] p-10" currentPage={page} onChangePage={(index) => setPage(index)} totalPages={data?.info.pages || 45} />
+            {data && data.info.pages > 0 && (
+                <Pagination className="w-[100vw] p-10" currentPage={page} onChangePage={(index) => setPage(index)} totalPages={data.info.pages} />
+            )}
         </div>
     );
 }
