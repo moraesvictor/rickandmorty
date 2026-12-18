@@ -85,6 +85,39 @@ interface Location {
 };
 
 
+export interface CharacterPage {
+    info: {
+        count: number;
+        next: string | null;
+        pages: number;
+        prev: string | null;
+    };
+    results: Character[];
+}
+
+export interface CharacterFilters {
+    name: string;
+    status: string;
+    gender: string;
+    page: number;
+}
+
+const emptyCharacterPage: CharacterPage = {
+    info: { count: 0, next: null, pages: 0, prev: null },
+    results: [],
+};
+
+export const fetchCharacters = async ({ name, status, gender, page }: CharacterFilters): Promise<CharacterPage> => {
+    const params = new URLSearchParams({ page: String(page) });
+    if (name) params.set("name", name);
+    if (status) params.set("status", status);
+    if (gender) params.set("gender", gender);
+    const res = await fetchWithRetry(`${API_URL}/character?${params}`);
+    if (res.status === 404) return emptyCharacterPage;
+    if (!res.ok) throw new HttpError(res.status, `Request failed with status ${res.status}`);
+    return res.json();
+};
+
 const fetchJson = async <T>(url: string): Promise<T> => {
     const res = await fetchWithRetry(url);
     if (!res.ok) throw new HttpError(res.status, `Request failed with status ${res.status}`);
