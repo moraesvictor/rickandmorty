@@ -7,6 +7,7 @@ import { Pagination } from "../Pagination/Pagination";
 import { Header } from "../Header/Header";
 import { useDebouncedCallback } from "use-debounce";
 import { useRouter } from "next/navigation";
+import { HttpError } from "@/app/lib/actions";
 
 interface RickAndMortyCharacter {
   created: string;
@@ -48,11 +49,9 @@ const emptyData: Data = {
 
 const fetchCharacters = async (page: number, name: string): Promise<Data> => {
   const params = new URLSearchParams({ page: String(page), name });
-  const res = await fetch(`https://rickandmortyapi.com/api/character?${params}`, {
-    cache: "no-cache",
-  });
+  const res = await fetch(`https://rickandmortyapi.com/api/character?${params}`);
   if (res.status === 404) return emptyData;
-  if (!res.ok) throw new Error(`Request failed with status ${res.status}`);
+  if (!res.ok) throw new HttpError(res.status, `Request failed with status ${res.status}`);
   return res.json();
 };
 
@@ -63,9 +62,6 @@ export const CardList = () => {
   const { data, isLoading, isError, refetch, isFetching } = useQuery<Data>({
     queryKey: ["characters", page, name],
     queryFn: () => fetchCharacters(page, name),
-    refetchOnWindowFocus: false,
-    staleTime: Infinity,
-    retry: 1,
   });
   const handleSearch = useDebouncedCallback((searchTerm: string) => {
     setName(searchTerm.trim())
