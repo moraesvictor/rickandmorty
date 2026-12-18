@@ -5,7 +5,7 @@ export default defineConfig([
   ...nextVitals,
   {
     rules: {
-      "react-hooks/purity": "warn",
+      "react-hooks/purity": "error",
     },
   },
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),

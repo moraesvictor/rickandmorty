@@ -8,7 +8,8 @@ import dimensionIcon from '@/assets/dimension-icon.svg'
 import created from '@/assets/created-icon.svg'
 import residentsIcon from '@/assets/residents-icon.svg'
 import { Pagination } from "@/app/components/Pagination/Pagination";
-import Loading from "@/app/components/CardList/loading";
+import { Loading } from "@/app/components/Loading/Loading";
+import { LocationRowsSkeleton } from "@/app/components/Loading/Skeletons";
 
 const PAGE_SIZE = 20;
 
@@ -33,7 +34,13 @@ export default function Others() {
     const totalPages = Math.max(1, Math.ceil(allLocations.length / PAGE_SIZE));
     const locations = allLocations.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
-    if (isLoading) return <Loading />
+    if (isLoading)
+        return (
+            <>
+                <LocationRowsSkeleton />
+                <Loading />
+            </>
+        )
 
     return (
         <div>

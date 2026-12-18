@@ -2,6 +2,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Card } from "../Card/Card";
 import { Loading } from "../Loading/Loading";
+import { CardGridSkeleton } from "../Loading/Skeletons";
 import { Suspense, useState } from "react";
 import { Pagination } from "../Pagination/Pagination";
 import { Header } from "../Header/Header";
@@ -73,7 +74,13 @@ export const CardList = () => {
   const hasResults = !isLoading && !isError && characters.length > 0
 
   const renderContent = () => {
-    if (isLoading) return <Loading />
+    if (isLoading)
+      return (
+        <>
+          <CardGridSkeleton />
+          <Loading />
+        </>
+      )
     if (isError)
       return (
         <div role="alert" className="flex flex-col items-center gap-4 py-16 text-center">

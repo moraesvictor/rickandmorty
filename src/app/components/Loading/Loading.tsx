@@ -1,34 +1,20 @@
 import Image from "next/image";
-import Ricky from "../../../assets/ricky.png";
 import Morty from "../../../assets/morty.png";
 
-export const Loading: React.FC = () => {
-  function randomNumbers(numero1: number, numero2: number): number {
-    const randomIndex = Math.round(Math.random());
-
-    return randomIndex === 0 ? numero1 : numero2;
-  }
-
-  const img = () => {
-    const randomicNumber = randomNumbers(1, 2);
-
-    if (randomicNumber === 1) return Ricky;
-    if (randomicNumber === 2) return Morty;
-
-    return Morty;
-  };
-
+export const Loading = () => {
   return (
-    <div className="flex flex-col items-center justify-center h-screen">
-      <div className="animate-spin">
-        <Image
-          src={img()}
-          alt="Rick and Morty Loading"
-          width="300"
-          height="300"
-        />
-      </div>
-      <div className="ml-4 text-xl text-gray-800">Loading...</div>
+    <div className="pointer-events-none fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-50">
+      <span role="status" className="sr-only">
+        Loading…
+      </span>
+      <Image
+        src={Morty}
+        alt=""
+        width={56}
+        height={56}
+        priority
+        className="h-14 w-14 object-contain drop-shadow-md motion-safe:animate-spin"
+      />
     </div>
   );
 };
