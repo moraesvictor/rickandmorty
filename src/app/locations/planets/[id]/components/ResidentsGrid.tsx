@@ -43,7 +43,7 @@ export const ResidentsGrid = ({ residents }: { residents: Resident[] }) => {
       </ul>
       {remaining > 0 && (
         <div className="mt-8 flex flex-col items-center gap-3">
-          <p className="text-sm text-gray-600 dark:text-gray-400">
+          <p className="text-sm text-gray-600">
             Showing {shown.length} of {residents.length} residents
           </p>
           <button
