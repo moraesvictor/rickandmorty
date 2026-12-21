@@ -82,7 +82,7 @@ export default function Planets() {
 
     return (
       <>
-        <p role="status" className="mb-4 text-sm text-gray-600 dark:text-gray-400">
+        <p role="status" className="mb-4 text-sm text-gray-600">
           {formatCount(data?.info.count ?? locations.length)}
         </p>
         <ul className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">

@@ -7,7 +7,7 @@ export default function LoadingPlanet() {
     <div className="px-3 pb-24 pt-2 sm:px-6 lg:px-12 xl:px-24">
       <div aria-hidden="true">
         <div className="flex min-h-11 items-center">
-          <div className="h-4 w-32 rounded-md bg-gray-400/40 motion-safe:animate-pulse dark:bg-gray-700" />
+          <div className="h-4 w-32 rounded-md bg-gray-400/40 motion-safe:animate-pulse" />
         </div>
         <div className="mt-3 flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-10">
           <div className="rounded-2xl bg-white p-6 shadow-md lg:w-[340px] lg:shrink-0">
@@ -30,11 +30,11 @@ export default function LoadingPlanet() {
             </div>
           </div>
           <div className="min-w-0 flex-1">
-            <div className="mb-4 h-8 w-48 rounded-md bg-gray-400/40 motion-safe:animate-pulse dark:bg-gray-700" />
+            <div className="mb-4 h-8 w-48 rounded-md bg-gray-400/40 motion-safe:animate-pulse" />
             <div className="grid w-full grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-4">
               {Array.from({ length: 8 }, (_, index) => (
                 <div key={index} className="flex flex-col rounded-md shadow-md">
-                  <div className="aspect-square w-full rounded-t-md bg-gray-400/40 motion-safe:animate-pulse dark:bg-gray-700" />
+                  <div className="aspect-square w-full rounded-t-md bg-gray-400/40 motion-safe:animate-pulse" />
                   <div className="flex items-center justify-between gap-2 rounded-b-md bg-white px-4 py-3">
                     <div className={`h-4 w-1/2 ${bone}`} />
                     <div className={`h-4 w-10 ${bone}`} />
