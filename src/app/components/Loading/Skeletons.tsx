@@ -54,29 +54,6 @@ export const CharacterSkeleton = () => (
   </div>
 );
 
-export const LocationRowsSkeleton = ({ count = 4 }: { count?: number }) => (
-  <div aria-hidden="true">
-    {Array.from({ length: count }, (_, index) => (
-      <div key={index} className="flex flex-col justify-center px-20">
-        <div className="flex h-40 items-center px-10 py-10">
-          <div className="flex min-w-[45vw] items-center justify-center px-10">
-            <Bone className="h-10 w-64" />
-          </div>
-          <div className="h-full w-[2px] bg-slate-600" />
-          <div className="flex w-full items-center justify-center px-20">
-            <Bone className="mr-4 h-9 w-9 shrink-0" round />
-            <div className="flex w-full flex-col gap-2">
-              <Bone className="h-4 w-24" />
-              <Bone className="h-4 w-40" />
-            </div>
-          </div>
-        </div>
-        <div className="h-[2px] w-full bg-[#bfde42]" />
-      </div>
-    ))}
-  </div>
-);
-
 export const PlanetCardsSkeleton = ({ count = 9 }: { count?: number }) => (
   <div aria-hidden="true" className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
     {Array.from({ length: count }, (_, index) => (

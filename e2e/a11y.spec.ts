@@ -25,6 +25,10 @@ const pages = [
     path: "/locations/planets/1",
     ready: (page: Page) => page.getByRole("heading", { name: "Earth (C-137)", level: 1 }),
   },
+  {
+    path: "/locations/others",
+    ready: (page: Page) => page.getByRole("heading", { name: "Citadel of Ricks", level: 2 }),
+  },
 ];
 
 const viewports = [
