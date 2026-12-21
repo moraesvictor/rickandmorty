@@ -7,7 +7,7 @@ const Bone = ({ className, light, round }: BoneProps) => (
     className={clsx(
       "motion-safe:animate-pulse",
       round ? "rounded-full" : "rounded-md",
-      light ? "bg-gray-200" : "bg-gray-400/40 dark:bg-gray-700",
+      light ? "bg-gray-200" : "bg-gray-400/40",
       className
     )}
   />
@@ -20,7 +20,7 @@ export const CardGridSkeleton = ({ count = 12 }: { count?: number }) => (
   >
     {Array.from({ length: count }, (_, index) => (
       <div key={index} className="flex flex-col rounded-md shadow-md">
-        <div className="aspect-square w-full rounded-t-md bg-gray-400/40 motion-safe:animate-pulse dark:bg-gray-700" />
+        <div className="aspect-square w-full rounded-t-md bg-gray-400/40 motion-safe:animate-pulse" />
         <div className="flex items-center justify-between gap-2 rounded-b-md bg-white px-4 py-3">
           <Bone className="h-4 w-1/2" light />
           <Bone className="h-4 w-14" light />
