@@ -23,4 +23,11 @@ test.describe("accessibility", () => {
 
     expect(await seriousViolations(page)).toEqual([]);
   });
+
+  test("other locations has no serious or critical violations", async ({ page }) => {
+    await page.goto("/locations/others");
+    await expect(page.getByRole("heading", { name: "Citadel of Ricks", level: 2 })).toBeVisible();
+
+    expect(await seriousViolations(page)).toEqual([]);
+  });
 });

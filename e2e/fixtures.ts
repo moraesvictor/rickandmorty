@@ -36,10 +36,10 @@ export const characters = [
   ...Array.from({ length: 37 }, (_, index) => character(100 + index, `Test Subject ${index + 1}`, STATUSES[index % 3])),
 ];
 
-const location = (id: number, name: string, dimension: string, residents: number) => ({
+const location = (id: number, name: string, dimension: string, residents: number, type = "Planet") => ({
   id,
   name,
-  type: "Planet",
+  type,
   dimension,
   residents: Array.from({ length: residents }, (_, index) => `${API}/character/${index + 1}`),
   url: `${API}/location/${id}`,
@@ -52,6 +52,14 @@ export const planets = [
   location(20, "Earth (Replacement Dimension)", "Replacement Dimension", 230),
   location(5, "Anatomy Park", "Dimension C-137", 0),
 ];
+
+export const otherLocations = [
+  location(3, "Citadel of Ricks", "unknown", 101, "Space station"),
+  location(6, "Interdimensional Cable", "unknown", 62, "TV"),
+  location(8, "Mr. Goldenfold's dream", "Dimension C-137", 1, "Dream"),
+];
+
+const locations = [...planets, ...otherLocations];
 
 const paginate = <T>(items: T[], pageParam: string | null) => {
   const pages = Math.ceil(items.length / PAGE_SIZE);
@@ -88,7 +96,7 @@ export const mockApi = async (page: Page) => {
       );
     } else if (url.pathname.replace(/\/$/, "") === "/api/location") {
       body = paginate(
-        planets.filter(
+        locations.filter(
           (item) =>
             matchesName(item.name, params.get("name")) &&
             (!params.get("type") || item.type.toLowerCase() === params.get("type"))

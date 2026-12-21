@@ -3,14 +3,13 @@
 import { fetchLocations } from "@/app/lib/api";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { LocationRow } from "../planets/components/LocationRow";
-import dimensionIcon from "@/assets/dimension-icon.svg";
-import created from "@/assets/created-icon.svg";
-import residentsIcon from "@/assets/residents-icon.svg";
+import { Header } from "@/app/components/Header/Header";
 import { Pagination } from "@/app/components/Pagination/Pagination";
 import { Loading } from "@/app/components/Loading/Loading";
-import { LocationRowsSkeleton } from "@/app/components/Loading/Skeletons";
+import { PlanetCardsSkeleton } from "@/app/components/Loading/Skeletons";
 import { ErrorState } from "@/app/components/ErrorState/ErrorState";
+import { LocationCard } from "../components/LocationCard";
+import { formatDimension } from "../planets/components/PlanetCard";
 
 const PAGE_SIZE = 20;
 
@@ -26,6 +25,10 @@ const fetchOtherLocations = async () => {
     .filter((location) => !location.type.toLowerCase().includes("planet"));
 };
 
+const formatCount = (count: number) => `${count} ${count === 1 ? "location" : "locations"} found`;
+
+const formatType = (type: string) => (!type || type.toLowerCase() === "unknown" ? "Unknown type" : type);
+
 export default function Others() {
   const [page, setPage] = useState(1);
 
@@ -34,51 +37,66 @@ export default function Others() {
     queryKey: ["other-locations"],
   });
 
-  const allLocations = data || [];
-  const totalPages = Math.max(1, Math.ceil(allLocations.length / PAGE_SIZE));
+  const allLocations = data ?? [];
+  const totalPages = Math.ceil(allLocations.length / PAGE_SIZE);
   const locations = allLocations.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
-  if (isLoading)
+  const renderContent = () => {
+    if (isLoading)
+      return (
+        <>
+          <PlanetCardsSkeleton />
+          <Loading />
+        </>
+      );
+
+    if (isError)
+      return (
+        <ErrorState
+          message="We couldn't load the locations. Check your connection and try again."
+          onRetry={() => refetch()}
+          isRetrying={isFetching}
+        />
+      );
+
+    if (locations.length === 0)
+      return (
+        <p role="status" className="py-16 text-center text-lg">
+          No other locations found.
+        </p>
+      );
+
     return (
       <>
-        <LocationRowsSkeleton />
-        <Loading />
+        <p role="status" className="mb-4 text-sm text-gray-600 dark:text-gray-400">
+          {formatCount(allLocations.length)}
+        </p>
+        <ul className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {locations.map((location) => (
+            <li key={location.id}>
+              <LocationCard
+                name={location.name}
+                details={`${formatType(location.type)} · ${formatDimension(location.dimension)}`}
+              />
+            </li>
+          ))}
+        </ul>
+        {totalPages > 1 && (
+          <Pagination
+            className="mt-8"
+            currentPage={page}
+            onChangePage={(index) => setPage(index)}
+            totalPages={totalPages}
+          />
+        )}
       </>
     );
-
-  if (isError)
-    return (
-      <ErrorState
-        message="We couldn't load the locations. Check your connection and try again."
-        onRetry={() => refetch()}
-        isRetrying={isFetching}
-      />
-    );
+  };
 
   return (
-    <div>
-      {locations.map((location) => {
-        return (
-          <div key={location.id} className="flex flex-col justify-center px-20">
-            <LocationRow
-              infos={[
-                { description: location.dimension, icon: dimensionIcon },
-                { description: new Date(location.created).toLocaleDateString("pt-br"), icon: created },
-                { icon: residentsIcon },
-              ]}
-              planetName={location.name || ""}
-            />
-
-            <div className="col-span-12 h-[2px] w-full bg-[#bfde42]" />
-          </div>
-        );
-      })}
-      <Pagination
-        className="w-[100vw] p-10"
-        currentPage={page}
-        onChangePage={(index) => setPage(index)}
-        totalPages={totalPages}
-      />
+    <div className="px-3 pb-24 sm:px-6 lg:px-12 xl:px-24">
+      <Header title="Other locations" />
+      {renderContent()}
     </div>
   );
 }
