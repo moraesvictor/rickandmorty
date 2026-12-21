@@ -17,7 +17,7 @@ export default function CharacterError({ reset }: { error: Error & { digest?: st
         </button>
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center rounded-3xl border-4 border-[#bfde42] px-6 font-bold text-[#42b4ca] hover:bg-[#bfde42] hover:text-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#42b4ca]"
+          className="inline-flex min-h-11 items-center rounded-3xl border-4 border-[#bfde42] px-6 font-bold text-brand-cyan-text hover:bg-[#bfde42] hover:text-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#42b4ca]"
         >
           Back to Characters
         </Link>
