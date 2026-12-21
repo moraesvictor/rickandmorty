@@ -18,7 +18,7 @@ export const InfoTag = ({
     <div className={clsx("flex w-full items-center", className)}>
       <Image className="mr-4" src={icon} alt="" width={36} height={36} />
       <div className="flex w-full flex-col">
-        <span className="poppins font-bold text-[#42b4ca]">{title}</span>
+        <span className="poppins font-bold text-brand-cyan-text">{title}</span>
         <span className="font-semibold">{description}</span>
       </div>
     </div>

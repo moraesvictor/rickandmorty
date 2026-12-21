@@ -7,7 +7,7 @@ export default function CharacterNotFound() {
       <p className="text-gray-700">This character doesn&apos;t exist in any known dimension.</p>
       <Link
         href="/"
-        className="inline-flex min-h-11 items-center rounded-3xl border-4 border-[#bfde42] px-6 font-bold text-[#42b4ca] hover:bg-[#bfde42] hover:text-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#42b4ca]"
+        className="inline-flex min-h-11 items-center rounded-3xl border-4 border-[#bfde42] px-6 font-bold text-brand-cyan-text hover:bg-[#bfde42] hover:text-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#42b4ca]"
       >
         Back to Characters
       </Link>
